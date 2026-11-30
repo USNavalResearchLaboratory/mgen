@@ -93,7 +93,7 @@ class DrecEvent : public MgenBaseEvent
     // JOIN/LEAVE event parameters
     ProtoAddress  group_addr; 
     ProtoAddress  source_addr;  // Source address for SSM
-    char            interface_name[16];
+    char            interface_name[MGEN_INTERFACE_NAME_MAX];
     // LISTEN/IGNORE event parameters
     UINT16  port_count;  // (port_count is also used to hold the JOIN event PORT option)
     UINT16* port_list;    
@@ -246,7 +246,7 @@ class MgenEvent : public MgenBaseEvent
     unsigned int     retry_delay;
     FragmentationStatus df;
     UINT32           sequence;
-    char             interface_name[16];
+    char             interface_name[MGEN_INTERFACE_NAME_MAX];
     unsigned int     option_mask;
     int              queue;
     bool             connect;

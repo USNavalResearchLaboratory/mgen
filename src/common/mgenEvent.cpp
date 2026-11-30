@@ -607,8 +607,8 @@ bool MgenEvent::InitFromString(const char* string)
               DMSG(0, "MgenEvent::InitFromString() Error: missing <interfaceName>\n");
               return false;   
           }
-          strncpy(interface_name, fieldBuffer, 15);
-          interface_name[15] = '\0';
+          strncpy(interface_name, fieldBuffer, MGEN_INTERFACE_NAME_MAX - 1);
+          interface_name[MGEN_INTERFACE_NAME_MAX - 1] = '\0';
           // Set ptr to next field, skipping any white space
           ptr += strlen(fieldBuffer);
           while ((' ' == *ptr) || ('\t' == *ptr)) ptr++;
@@ -1057,8 +1057,8 @@ bool DrecEvent::InitFromString(const char* string)
                             DMSG(0, "DrecEvent::InitFromString() Error: missing <interfaceName>\n");
                             return false;   
                         }
-                        strncpy(interface_name, fieldBuffer, 15);
-                        interface_name[15] = '\0';  // 16 char max
+                        strncpy(interface_name, fieldBuffer, MGEN_INTERFACE_NAME_MAX - 1);
+                        interface_name[MGEN_INTERFACE_NAME_MAX - 1] = '\0';
                         // Point to next field, skipping any white space
                         ptr += strlen(fieldBuffer);
                         while ((' ' == *ptr) || ('\t' == *ptr)) ptr++;

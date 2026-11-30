@@ -33,6 +33,9 @@
 #ifndef _MGEN_GLOBALS
 #define _MGEN_GLOBALS
 
+// Big enough for a WIN32 adapter name, "{GUID}", which is 38 characters
+#define MGEN_INTERFACE_NAME_MAX 64
+
 enum LogEventType
   {
     INVALID_EVENT = 0,

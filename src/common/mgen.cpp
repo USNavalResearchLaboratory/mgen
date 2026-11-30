@@ -436,7 +436,7 @@ MgenTransport* Mgen::FindTransportByInterface(const char*           interfaceNam
                         else
                         {
                             if ((next->GetMulticastInterface() && interfaceName) &&
-                                !strncmp(next->GetMulticastInterface(), interfaceName, 16))
+                                !strncmp(next->GetMulticastInterface(), interfaceName, MGEN_INTERFACE_NAME_MAX))
                             {
                                 return nextTransport;  // it's a "match"
                             }
@@ -469,7 +469,7 @@ MgenTransport* Mgen::FindTransportByInterface(const char*           interfaceNam
             }
             else
             {
-               bool match = interfaceName && next->GetMulticastInterface() ? (0 == strncmp(interfaceName, next->GetMulticastInterface(), 16)) :
+               bool match = interfaceName && next->GetMulticastInterface() ? (0 == strncmp(interfaceName, next->GetMulticastInterface(), MGEN_INTERFACE_NAME_MAX)) :
                   (NULL == next->GetMulticastInterface());
                 if (match) return nextTransport;
                 
@@ -2307,7 +2307,10 @@ DrecGroupList::DrecMgenTransport::DrecMgenTransport(const ProtoAddress&  groupAd
    prev(NULL), next(NULL)
 {
     if (interfaceName)
-        strncpy(interface_name, interfaceName, 16);
+    {
+        strncpy(interface_name, interfaceName, MGEN_INTERFACE_NAME_MAX - 1);
+        interface_name[MGEN_INTERFACE_NAME_MAX - 1] = '\0';
+    }
     else
         interface_name[0] = '\0';
 } 

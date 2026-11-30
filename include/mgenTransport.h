@@ -230,7 +230,10 @@ class MgenSocketTransport : public MgenTransport
         if (NULL == interfaceName)
             interface_name[0] = '\0';
         else
-            strcpy(interface_name,interfaceName);
+        {
+            strncpy(interface_name, interfaceName, MGEN_INTERFACE_NAME_MAX - 1);
+            interface_name[MGEN_INTERFACE_NAME_MAX - 1] = '\0';
+        }
         return true;
     }
     bool HasListener() {return (socket.HasListener());}
@@ -256,7 +259,7 @@ class MgenSocketTransport : public MgenTransport
     unsigned char   multicast_ttl;   // multicast time-to-live
     unsigned char   unicast_ttl;   // multicast time-to-live
     FragmentationStatus df; // df/fragmentation
-    char            interface_name[16];
+    char            interface_name[MGEN_INTERFACE_NAME_MAX];
     ProtoSocket     socket;
     
 }; // end class MgenTransport::MgenSocketTransport
