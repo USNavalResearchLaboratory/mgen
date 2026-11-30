@@ -824,7 +824,8 @@ bool MgenUdpTransport::SetMulticastInterface(const char* interfaceName)
             if (!socket.SetMulticastInterface(interfaceName))
                 return false;
         }
-        strncpy(interface_name, interfaceName, 16);
+        strncpy(interface_name, interfaceName, MGEN_INTERFACE_NAME_MAX - 1);
+        interface_name[MGEN_INTERFACE_NAME_MAX - 1] = '\0';
     }
     else
     {

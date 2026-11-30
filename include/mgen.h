@@ -75,7 +75,10 @@ class DrecGroupList
         void SetInterface(const char* interfaceName)
         {
             if (interfaceName)
-              strncpy(interface_name, interfaceName, 16);
+            {
+              strncpy(interface_name, interfaceName, MGEN_INTERFACE_NAME_MAX - 1);
+              interface_name[MGEN_INTERFACE_NAME_MAX - 1] = '\0';
+            }
             else
               interface_name[0] = '\0';
         }
@@ -90,7 +93,7 @@ class DrecGroupList
         MgenTransport*          flow_transport;
         ProtoAddress            group_addr;
 	ProtoAddress            source_addr; // Source address used for SSM (src specific mcast)
-        char                    interface_name[16];
+        char                    interface_name[MGEN_INTERFACE_NAME_MAX];
         UINT16          port;
         DrecMgenTransport*      prev;
         DrecMgenTransport*      next;
@@ -455,7 +458,10 @@ class Mgen
         if (override || !default_interface_lock)
         {
             if (interfaceName)
-              strncpy(default_interface, interfaceName, 16);
+            {
+              strncpy(default_interface, interfaceName, MGEN_INTERFACE_NAME_MAX - 1);
+              default_interface[MGEN_INTERFACE_NAME_MAX - 1] = '\0';
+            }
             else
               default_interface[0] = '\0'; 
         }
@@ -505,7 +511,7 @@ class Mgen
     unsigned char      default_multicast_ttl; // multicast ttl            
     unsigned char      default_unicast_ttl;   // unicast ttl            
     FragmentationStatus default_df;           // socket df/fragmentation
-    char               default_interface[16]; // multicast interface name  
+    char               default_interface[MGEN_INTERFACE_NAME_MAX]; // multicast interface name  
     int                default_queue_limit;
     int                default_retry_count;   // Number of tcp retry attempts
     unsigned int       default_retry_delay;   // Seconds to delay between tcp retry attempts
