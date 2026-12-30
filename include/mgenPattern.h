@@ -100,6 +100,10 @@ class MgenPattern
         FileType        file_type; // clone file type
         char            clone_fname[PATH_MAX+NAME_MAX];
         int             repeat_count;
+        // Per-flow CLONE replay state
+        double          clone_prev_time;
+        double          clone_interval;
+        bool            clone_first_packet;
 #endif //HAVE_PCAP
 };  // end class MgenPattern
 
