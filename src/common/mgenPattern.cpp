@@ -14,7 +14,8 @@ MgenPattern::MgenPattern()
     flowPaused(false)
 #ifdef HAVE_PCAP
   ,pcap_device(NULL),
-  file_type(INVALID_FILETYPE),repeat_count(-1)
+  file_type(INVALID_FILETYPE),repeat_count(-1),
+  clone_prev_time(0.0),clone_interval(0.0),clone_first_packet(false)
 #endif //HAVE_PCAP
 {
 #ifdef HAVE_PCAP
@@ -703,8 +704,6 @@ double MgenPattern::GetPktInterval()
     case CLONE:
       {
           // add switch on file type  ljt
-          static double prevTime, interval = 0;
-          static bool firstPacket;
           struct pcap_pkthdr header;
           const u_char *packet;
           
@@ -712,10 +711,10 @@ double MgenPattern::GetPktInterval()
           {
               if (OpenPcapDevice()) 
               {
-                  firstPacket = true;
+                  clone_first_packet = true;
                   // flow starting, pkt will be sent immediately
                   // regardless of interval returned...
-                  interval = 1; 
+                  clone_interval = 1; 
               }
               else
                 return -1; // File read failed
@@ -727,19 +726,19 @@ double MgenPattern::GetPktInterval()
               // force minimum mgen length.  (check for ipv6 ultimately)
               pkt_size_min = pkt_size_max = (header.len - 42) > 28 ? (header.len -42) : 28;;
               
-              if (firstPacket)
-                firstPacket = false;
+              if (clone_first_packet)
+                clone_first_packet = false;
               else
-                interval = ((header.ts.tv_sec * 1.0 + header.ts.tv_usec * 1.0e-6) - prevTime);
+                clone_interval = ((header.ts.tv_sec * 1.0 + header.ts.tv_usec * 1.0e-6) - clone_prev_time);
               
               // Save the time as a double for interval calculation
-              prevTime = (header.ts.tv_sec * 1.0 + header.ts.tv_usec * 1.0e-6);
+              clone_prev_time = (header.ts.tv_sec * 1.0 + header.ts.tv_usec * 1.0e-6);
               
-              return interval;
+              return clone_interval;
           }
           else
           {
-              if (!firstPacket && interval == 1)
+              if (!clone_first_packet && clone_interval == 1)
               {
                   DMSG(0,"MgenPattern::GetPktInterval() Error: clone file must contain at least 2 records!\n");
                   pcap_close(pcap_device);
@@ -756,7 +755,7 @@ double MgenPattern::GetPktInterval()
                   if (repeat_count > 0)
                     repeat_count--;
                   
-                  return RestartPcapRead(prevTime);
+                  return RestartPcapRead(clone_prev_time);
                   
               }
           }
