@@ -34,7 +34,6 @@
 #include "mgen.h"
 
 #include <string.h>
-#include <time.h>
 MgenMsg::MgenMsg()
   : msg_len(0), mgen_msg_len(0),
     version(VERSION), flags(0),  
@@ -279,7 +278,6 @@ UINT16 MgenMsg::Pack(UINT32* alignedBuffer, UINT16 bufferLen, bool includeChecks
         { 
             //2 or more bytes filler
             memset(buffer+len,0,2);
-            srand(time(NULL));
             for (int fill=len+2;fill < msgLen;fill++)
                 memset(buffer+fill,rand(),1);
         } //1 byte difference
